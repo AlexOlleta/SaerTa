@@ -1,0 +1,208 @@
+/* Controles comunes: iconos con texto, botones ocupados y barra entre columnas. */
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0.5rem 0 1rem;
+}
+
+button.small {
+  padding: 0.125rem 0.625rem;
+  font-size: 0.875rem;
+}
+
+/* Centrado con las letras: el hueco de la línea del título queda más arriba. */
+.title-row > h2 ~ button.small {
+  position: relative;
+  top: 0.125rem;
+}
+
+/* Al lado del título, y no del trazo que lleva debajo. */
+.title-row > h1 ~ * {
+  margin-bottom: 1rem;
+}
+
+/* El margen, en la fila: así el icono queda centrado con el título. */
+.title-row > :is(h1, h2, h3) {
+  margin: 0 0.25rem 0 0;
+}
+
+.icon-link {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: var(--radius);
+}
+
+.icon-link:hover {
+  background: var(--color-primary-soft);
+}
+
+/* Los logos, a la medida de lo que acompañan: texto, título de tarjeta o título de página. */
+.icon-link :is(img, svg) {
+  width: var(--icon-size, 1.5rem);
+  height: var(--icon-size, 1.5rem);
+}
+
+.title-row:has(> h3) {
+  --icon-size: 1.75rem;
+}
+
+.title-row:has(> h2) {
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.title-row:has(> h1) {
+  --icon-size: 2.25rem;
+}
+
+/* Iconos de trazo, del color del texto que acompañan. */
+.line-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-button {
+  display: inline-flex;
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.icon-button:hover {
+  background: var(--color-primary-soft);
+}
+
+.icon-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.check-all {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.check-all input {
+  flex: none;
+  margin: 0;
+}
+
+/* Sin el margen del navegador: todas en la misma línea que la del título. */
+tbody input[type="checkbox"] {
+  margin: 0;
+}
+
+/* En línea con las casillas de debajo, que llevan el nombre al lado. */
+table:has(tbody .level) .check-all {
+  padding: 0.25rem 0.5rem;
+}
+
+/* Quien no se puede marcar, alineado con los que sí. */
+tbody:has([type="checkbox"]) .level.unable {
+  padding-left: 2.5rem;
+}
+
+.tip {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.tip-text {
+  display: none;
+  position: absolute;
+  /* Sin hueco con el elemento: se puede pasar el ratón al texto sin que desaparezca. */
+  bottom: 100%;
+  left: 0;
+  z-index: 10;
+  width: max-content;
+  max-width: 18rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--radius);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* Tras el título, el texto se abre hacia la izquierda: a la derecha puede no haber sitio. */
+.title-row .tip-text {
+  right: 0;
+  left: auto;
+  max-width: 12rem;
+}
+
+.tip:hover .tip-text,
+.tip:focus-within .tip-text {
+  display: block;
+}
+
+.tip.dismissed .tip-text {
+  display: none;
+}
+
+button:disabled,
+button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.375rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.125em;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 4s;
+  }
+}
+
+.splitter {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .splitter {
+    display: flex;
+    justify-content: center;
+    align-self: stretch;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+  }
+
+  /* La línea es fina; la zona para agarrarla, todo el hueco. */
+  .splitter::before {
+    content: "";
+    width: 2px;
+    border-radius: 2px;
+    background: var(--color-border);
+  }
+
+  .splitter:hover::before,
+  .splitter:active::before,
+  .splitter:focus-visible::before {
+    width: 4px;
+    background: var(--color-primary);
+  }
+}

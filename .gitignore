@@ -1,0 +1,40 @@
+# Dependencias
+node_modules/
+
+# Secretos y datos locales (nunca se versionan)
+.env*
+!.env.example
+.datos-sensibles.local
+.revisiones/
+*.pem
+*.key
+
+# Salidas de build y herramientas
+.svelte-kit/
+build/
+dist/
+coverage/
+reports/
+.stryker-tmp/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Ajustes locales de Claude Code
+.claude/
+CLAUDE.local.md
+
+# Red de seguridad: las entregas van fuera del proyecto (ADR 0002)
+/entregas/
+/descargas/
+
+# Bocetos del logo: el bueno sale de scripts/lib/logo.mjs
+/docs/marca/

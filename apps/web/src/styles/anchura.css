@@ -1,0 +1,39 @@
+/* Anchura de las páginas: 60rem (app.css), y más donde hay listas de alumnado o dos columnas. */
+main:has(#entregas, .steps, .review) {
+  max-width: 90rem;
+}
+
+/* Lo que se lee seguido, con la anchura de siempre. Las ayudas, que son cortas, a lo ancho. */
+main:has(#entregas, .steps):not(:has(.review)) :is(.description, .materials li) {
+  max-width: 57rem;
+}
+
+.short-name {
+  display: none;
+}
+
+/* En estrecho, de cada adjunto solo su formato: con el nombre, la tabla no cabe. */
+@media (max-width: 48rem) {
+  .short-name {
+    display: inline;
+  }
+
+  .full-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .resources.compact {
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .resources.compact li {
+    position: relative;
+    white-space: nowrap;
+  }
+}

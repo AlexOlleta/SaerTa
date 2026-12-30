@@ -1,0 +1,199 @@
+/* Pasar a Classroom (fase 4): una línea por corrección, que se despliega. */
+.handovers {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.handover {
+  border: 1px solid var(--color-border);
+  border-left: 0.5rem solid #8a979b;
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.placed-same {
+  border-left-color: var(--color-done);
+}
+
+.placed-check {
+  border-left-color: #b3261e;
+}
+
+.card-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-right: 0.75rem;
+}
+
+.card-pick {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding: 0 0.5rem 0 0.75rem;
+}
+
+.card-pick input {
+  margin: 0;
+}
+
+.card-tag {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* Ocupa lo mismo que el lápiz, pero no se pulsa. */
+.from-classroom {
+  position: relative;
+  display: inline-flex;
+  padding: 0.25rem;
+  color: var(--color-muted);
+}
+
+.phase-send {
+  align-items: center;
+}
+
+.play {
+  margin-right: 0.25rem;
+}
+
+/* Como las demás fases, pero plegada. */
+.phase-done h2 {
+  display: inline;
+}
+
+.phase-send .check-all {
+  padding: 0 0.75rem 0 1.25rem;
+}
+
+/* El nombre ocupa lo que sobra: toda esa parte de la línea despliega. */
+.card-line h3 {
+  flex: 1 1 13rem;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.card-toggle {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.card-toggle:hover {
+  background: var(--color-primary-soft);
+}
+
+.chevron {
+  flex: none;
+}
+
+.card-pick + h3 > .card-toggle {
+  padding-left: 0.25rem;
+}
+
+[aria-expanded="true"] > .chevron {
+  transform: rotate(90deg);
+}
+
+.card-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  align-items: center;
+  margin-left: auto;
+  padding: 0.25rem 0;
+}
+
+/* La barra separa lo que se pulsa de lo que solo informa. */
+.card-marks {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  margin-left: 0.25rem;
+  padding-left: 0.625rem;
+  border-left: 1px solid var(--color-muted);
+}
+
+.content-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius);
+  color: #76868b;
+}
+
+.content-mark.has {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+/* Un círculo, que se alarga si el número no cabe. Mismo hueco para todas: así quedan en columna. */
+.content-mark.number {
+  width: 2.75rem;
+  background: transparent;
+}
+
+.content-mark.number > [aria-hidden] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.125rem;
+  border: 2px solid currentColor;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.card-body {
+  padding: 0 1rem 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.content-mark.number.has > [aria-hidden] {
+  background: var(--color-primary-soft);
+}
+
+/* Sin JavaScript no se puede desplegar: se ve todo. */
+@media (scripting: none) {
+  .card-body[hidden] {
+    display: block;
+  }
+}
+
+.handover dt {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.copy-result {
+  font-weight: 400;
+}
+
+.handover dd {
+  margin: 0;
+}
+
+.handover .comment {
+  margin: 0.25rem 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

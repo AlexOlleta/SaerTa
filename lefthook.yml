@@ -1,0 +1,30 @@
+# Puerta de commits (docs/estandares.md §3). Prohibido saltarla con --no-verify.
+
+pre-commit:
+  parallel: true
+  commands:
+    datos-personales:
+      run: node scripts/escanear-datos-personales.mjs
+    secretos:
+      run: node scripts/escanear-secretos.mjs
+    biome:
+      # Todo el proyecto: tarda décimas, y con muchos ficheros la lista no cabe en la línea de comandos de Windows.
+      run: pnpm run lint
+    tests:
+      run: pnpm test
+
+pre-push:
+  piped: true
+  commands:
+    tipos:
+      priority: 1
+      run: pnpm run typecheck
+    tests-cobertura:
+      priority: 2
+      run: pnpm run test:cobertura
+    e2e:
+      priority: 3
+      run: pnpm run e2e
+    revision-ciega:
+      priority: 4
+      run: node scripts/revision-independiente.mjs --push

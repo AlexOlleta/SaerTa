@@ -1,0 +1,12 @@
+# Plantilla de la lista local de datos sensibles.
+# Cópiala a .datos-sensibles.local (no se versiona) y añade datos REALES que el escáner
+# debe impedir que entren en el repositorio: nombres del alumnado o del personal y el
+# dominio de correo del centro. Este fichero de ejemplo solo lleva valores inventados.
+#
+# Formato: una entrada por línea, "clave: valor". Las líneas con # se ignoran.
+
+nombre: Ana Ejemplo
+nombre: Luis Inventado
+dominio: centro.example
+
+# El dominio del centro también puede indicarse con la variable SAERTA_DOMINIO_CENTRO.

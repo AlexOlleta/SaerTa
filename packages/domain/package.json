@@ -1,0 +1,16 @@
+{
+  "name": "@saerta/domain",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./extension": "./src/correction/extension.ts",
+    "./sending": "./src/correction/sending.ts",
+    "./submission-key": "./src/classroom/submission-key.ts",
+    "./grade": "./src/correction/grade.ts",
+    "./student-name": "./src/correction/student-name.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,276 @@
+/* Clases, tareas y entregas (fase 1). */
+summary {
+  cursor: pointer;
+}
+
+/* «Rúbrica» siempre al lado de su triángulo. */
+td summary {
+  white-space: nowrap;
+}
+
+td ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.cards {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cards li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.cards a {
+  font-weight: 600;
+}
+
+.tasks li {
+  justify-content: space-between;
+  border-left-width: 0.5rem;
+}
+
+.tasks p {
+  margin: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 1rem;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: 0.875rem;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.breadcrumb + h1 {
+  margin-top: 0.5rem;
+}
+
+.user-name {
+  margin-left: auto;
+  color: var(--color-muted);
+}
+
+.description,
+.answer {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  margin: 0;
+}
+
+.materials > :where(.resources) {
+  margin-top: 0.5rem;
+}
+
+.resources {
+  margin: 0;
+  padding-left: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.rubric,
+.instructions,
+.materials {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.rubric > summary,
+.instructions > summary,
+.materials > summary {
+  font-weight: 600;
+}
+
+.criterion h3 {
+  margin-bottom: 0.25rem;
+}
+
+.criterion p {
+  margin: 0;
+}
+
+.criterion ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.criterion li {
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.criterion li strong {
+  display: block;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filters a {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  text-decoration: none;
+}
+
+.filters a:hover {
+  border-color: var(--color-primary);
+}
+
+.filters a[aria-current] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Con pocas filas la página encogería y saltaría hacia arriba. */
+.filtered {
+  min-height: 100vh;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table-scroll + button {
+  margin-top: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.next-step {
+  margin-top: 1rem;
+}
+
+/* Avisos que se confirman: tachados en cuanto se marcan. */
+.note-checks {
+  padding: 0;
+  list-style: none;
+}
+
+.note-check {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.125rem 0;
+  cursor: pointer;
+}
+
+.note-check input[type="checkbox"] {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.1875rem;
+}
+
+.note-check:has(input:checked) {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+td.comment {
+  width: 32%;
+  min-width: 14rem;
+}
+
+/* Plegado, el principio; abierto, entero. */
+.long-comment > summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.long-comment[open] > summary {
+  display: block;
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.consent-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.cards li:hover {
+  border-color: var(--color-primary);
+}
+
+/* El color nunca va solo: lo pendiente lleva su número; lo hecho, una marca; lo demás, su fecha. */
+.tasks li.task-done {
+  border-left-color: var(--color-done);
+}
+
+.tasks li.task-pending {
+  border-left-color: var(--color-pending);
+}
+
+.tasks li.task-waiting {
+  border-left-color: var(--color-waiting);
+}
+
+.task-check {
+  color: var(--color-done);
+  font-weight: 700;
+}

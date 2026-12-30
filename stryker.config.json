@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "pnpm",
+  "testRunner": "vitest",
+  "vitest": {
+    "configFile": "vitest.config.ts",
+    "related": true
+  },
+  "mutate": [
+    "packages/domain/src/auth/**/*.ts",
+    "packages/domain/src/classroom/**/*.ts",
+    "packages/domain/src/downloads/**/*.ts",
+    "packages/domain/src/correction/{compare,extension,grade,punctuality,reply,sending,steps,student-name}.ts",
+    "apps/extension/src/{batch,plan,planner,queue,sender}.ts",
+    "!**/*.test.ts",
+    "!**/*.testing.ts"
+  ],
+  "reporters": ["clear-text", "progress", "html"],
+  "htmlReporter": {
+    "fileName": "reports/mutation/index.html"
+  },
+  "thresholds": {
+    "high": 95,
+    "low": 90,
+    "break": 90
+  },
+  "tempDirName": ".stryker-tmp",
+  "concurrency": 4,
+  "tsconfigFile_comment": "Stryker 10 reescribe el tsconfig con la API de TypeScript, que TS 7 no tiene. No hace falta: nuestros tsconfig no salen del proyecto. Un fichero inexistente desactiva ese paso.",
+  "tsconfigFile": "tsconfig.stryker-sin-reescritura.json",
+  "plugins": ["@stryker-mutator/vitest-runner"],
+  "ignorePatterns": [".env*", "coverage", "reports", ".svelte-kit", "build", "test-results", "playwright-report"]
+}

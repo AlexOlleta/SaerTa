@@ -1,0 +1,14 @@
+{
+  "name": "@saerta/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@saerta/domain": "workspace:*",
+    "vite": "8.4.1"
+  }
+}

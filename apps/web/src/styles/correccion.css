@@ -1,0 +1,227 @@
+/* Corrección con IA (fase 3). */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.field {
+  display: block;
+  margin: 1rem 0 0.5rem;
+  font-weight: 600;
+}
+
+.guidance {
+  margin: 1rem 0;
+}
+
+.guidance textarea,
+.field textarea,
+.field input {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 400;
+}
+
+.field input {
+  max-width: 8rem;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Lo que se ha leído de la respuesta, separado de su botón. */
+form + [role="status"] > .notice {
+  margin-top: 1rem;
+}
+
+.danger-zone {
+  margin-top: 2rem;
+}
+
+/* El trabajo al lado de la corrección. */
+@media (min-width: 60rem) {
+  .review {
+    display: grid;
+    /* La barra cambia el reparto; sin tocarla, a medias. */
+    grid-template-columns: minmax(0, var(--work, 1fr)) 2rem minmax(0, var(--correction, 1fr));
+    align-items: start;
+  }
+
+  .review-work {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+}
+
+/* Al ensanchar la columna, el texto la aprovecha. */
+.review .document {
+  max-width: none;
+}
+
+.review fieldset {
+  margin: 1rem 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.review legend {
+  font-weight: 600;
+}
+
+.review fieldset p {
+  margin: 0.25rem 0;
+}
+
+.level {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.level:has(input:checked) {
+  border-radius: var(--radius);
+  background: var(--color-primary-soft);
+}
+
+.level input {
+  flex: none;
+  margin: 0;
+}
+
+.exact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-items: center;
+}
+
+.exact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.exact input {
+  width: 5rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.exact input[aria-invalid="true"] {
+  outline: 2px solid var(--color-text);
+}
+
+.reason {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--color-accent);
+  overflow-wrap: anywhere;
+}
+
+.together {
+  margin-top: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+form:not(:has([name="trabajo"]:checked)) > .together {
+  display: none;
+}
+
+.together legend {
+  font-weight: 600;
+}
+
+/* Enviar al alumnado (fase 4c). */
+.send-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin: 1rem 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Flotante, para que las casillas queden a su derecha: un `legend` siempre va encima. */
+.send-choice legend {
+  float: left;
+  padding: 0;
+  font-weight: 600;
+}
+
+.confirm {
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.plan {
+  margin-top: 1rem;
+}
+
+.plan .field input {
+  max-width: 16rem;
+}
+
+.schedule {
+  margin: 1rem 0;
+  padding: 0 1rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.confirm::backdrop {
+  background: rgb(12 58 66 / 60%);
+}
+
+.confirm-list {
+  max-height: 50vh;
+  margin: 1rem 0;
+  overflow-y: auto;
+}
+
+.confirm-who {
+  padding: 0;
+  list-style: none;
+}
+
+/* Debajo del nombre, y no de la casilla. */
+.confirm-who > li > p {
+  margin: 0.25rem 0 0.75rem 2.25rem;
+}
+
+.confirm .comment {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Entre el título del comentario y su texto. */
+.comment-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  margin-top: 0.25rem;
+  font-weight: 400;
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@saerta/fixtures",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@saerta/domain": "workspace:*"
+  }
+}

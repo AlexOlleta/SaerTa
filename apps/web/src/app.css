@@ -1,0 +1,213 @@
+/* Estilos base con los colores de SaerTa (ADR 0012). Contraste AA y foco siempre visible. */
+:root {
+  --color-text: #0c3a42;
+  --color-bg: #fffaf3;
+  /* Tarjetas, paneles y botones claros: destacan sobre el fondo. */
+  --color-surface: #ffffff;
+  --color-primary: #0b6670;
+  --color-primary-dark: #084e56;
+  --color-primary-soft: #dcf0f0;
+  /* Mandarina, solo de adorno: sobre blanco no llega al contraste de un texto. */
+  --color-accent: #f47b2a;
+  --color-accent-soft: #fff0e2;
+  --color-muted: #48636a;
+  --color-border: #dcd5ca;
+  /* Cómo está una tarea. Solo para bordes y marcas: el amarillo no llega al contraste de un texto. */
+  --color-done: #2e7d32;
+  --color-pending: #e0a100;
+  --color-waiting: #2b6cb0;
+  --radius: 0.625rem;
+  --radius-large: 1rem;
+  accent-color: var(--color-primary);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+/* Un trazo a mano bajo el título, como la barra de la T. */
+h1 {
+  padding-bottom: 1rem;
+  background: url("/trazo.svg") left bottom / 6rem 0.75rem no-repeat;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-bg);
+  border: 2px solid var(--color-primary);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-header,
+.site-footer {
+  padding: 1rem 1.5rem;
+  border-color: var(--color-border);
+  border-style: solid;
+  border-width: 0;
+}
+
+/* La onda del logo separa la cabecera. */
+.site-header {
+  padding-block: 0.75rem 1.25rem;
+  background: url("/onda.svg") left bottom / 3.75rem 0.625rem repeat-x var(--color-surface);
+}
+
+.site-footer {
+  border-top-width: 1px;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.button,
+button {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover,
+button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  border-color: var(--color-primary-dark);
+  background: var(--color-primary-dark);
+}
+
+.site-header button {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.site-header button:where(:hover),
+.secondary:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--color-accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--color-accent-soft);
+}
+
+.brand img {
+  display: block;
+  width: auto;
+  height: 3rem;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+.demo-banner {
+  margin-top: 0;
+  font-weight: 600;
+}
+
+.accounts ul {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.accounts button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.accounts button:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.account-detail {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.field-error {
+  color: #a12a2a;
+  font-weight: 600;
+}

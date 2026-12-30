@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+
+# No se instalan versiones publicadas hace menos de 24 h (minutos).
+minimumReleaseAge: 1440
+
+# Scripts de instalación bloqueados salvo los autorizados aquí (pnpm 11: sustituye a onlyBuiltDependencies).
+allowBuilds:
+  lefthook: true
