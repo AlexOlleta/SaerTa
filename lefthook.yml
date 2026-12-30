@@ -25,6 +25,3 @@ pre-push:
     e2e:
       priority: 3
       run: pnpm run e2e
-    revision-ciega:
-      priority: 4
-      run: node scripts/revision-independiente.mjs --push

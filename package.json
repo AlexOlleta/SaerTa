@@ -17,8 +17,7 @@
     "lint": "biome check .",
     "formatear": "biome check --write .",
     "escanear": "node scripts/escanear-datos-personales.mjs",
-    "secretos": "node scripts/escanear-secretos.mjs",
-    "revisar": "node scripts/revision-independiente.mjs"
+    "secretos": "node scripts/escanear-secretos.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

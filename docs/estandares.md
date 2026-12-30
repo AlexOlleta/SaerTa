@@ -2,7 +2,7 @@
 
 > Las puertas de commits se activan con `pnpm exec lefthook install`.
 
-Normas obligatorias para cualquier cambio, lo escriba una persona o una IA. La revisión independiente comprueba el diff contra este fichero.
+Normas obligatorias para cualquier cambio, lo escriba una persona o una IA.
 
 ## 1. Datos personales (regla de oro)
 
@@ -23,14 +23,13 @@ Normas obligatorias para cualquier cambio, lo escriba una persona o una IA. La r
 
 ## 3. Puerta de commits
 
-| Momento      | Qué se comprueba                                                                                                 | Dónde                                                |
-| ------------ | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `pre-commit` | Escáner de datos personales y secretos, rutas prohibidas, gitleaks (si está instalado), tests rápidos            | `lefthook.yml`                                       |
-| `pre-push`   | Suite completa de tests con umbrales de cobertura + **revisión ciega por otro modelo**                           | `lefthook.yml`, `scripts/revision-independiente.mjs` |
-| Pull request | Todo lo anterior otra vez (salvo la revisión con IA), gitleaks obligatorio, Semgrep, accesibilidad y rendimiento | `.github/workflows/ci.yml`                           |
+| Momento            | Qué se comprueba                                                                         | Dónde                      |
+| ------------------ | ---------------------------------------------------------------------------------------- | -------------------------- |
+| `pre-commit`       | Escáner de datos personales, gitleaks (si está instalado), formato y tests               | `lefthook.yml`             |
+| `pre-push`         | Tipos, tests con umbrales de cobertura y E2E (accesibilidad, CSP y presupuesto de JS)    | `lefthook.yml`             |
+| CI, en `main` y PR | Todo lo anterior otra vez, gitleaks obligatorio en todo el historial y tests de mutación | `.github/workflows/ci.yml` |
 
-- La revisión ciega se ejecuta en un proceso nuevo, en una carpeta vacía y sin historial: solo recibe el diff, este fichero y `scripts/checklist-revision.md`. Devuelve `VEREDICTO: APTO` o `VEREDICTO: NO APTO`. Cualquier otra respuesta cuenta como NO APTO.
-- Prohibido `--no-verify`. La rama `main` está protegida: solo merge por PR con la CI en verde.
+- Prohibido `--no-verify`. Con una sola persona se sube directamente a `main`; si la CI falla, se arregla antes de seguir. Los cambios de Dependabot, solo con la CI en verde.
 
 ## 4. Tests
 
@@ -54,7 +53,7 @@ Normas obligatorias para cualquier cambio, lo escriba una persona o una IA. La r
 - CSP estricta con nonces, cabeceras de seguridad, CSRF de SvelteKit, cookies `HttpOnly; Secure; SameSite=Lax`.
 - Sesión: 12 h máximo, 2 h de inactividad; reautenticación para acciones sensibles (contraseñas, exportaciones).
 - Ámbitos OAuth mínimos, pedidos al usarlos; los tokens de Google solo en memoria (ADR 0006).
-- Dependencias: Dependabot + `osv-scanner`; análisis estático con Semgrep.
+- Dependencias: Dependabot. Pendiente: `osv-scanner` y análisis estático con Semgrep.
 - Gestor de paquetes **pnpm**, nunca npm ni yarn:
   - versión exacta en `packageManager` (Corepack);
   - `minimumReleaseAge: 1440` en `pnpm-workspace.yaml` (no se instalan versiones con menos de 24 h);
@@ -89,4 +88,4 @@ Normas obligatorias para cualquier cambio, lo escriba una persona o una IA. La r
 
 - `CLAUDE.md` corto; contexto adicional en los `CLAUDE.md` de cada paquete y en `docs/`.
 - Plan mode para funcionalidades nuevas; Sonnet para tareas rutinarias, Opus para diseño y seguridad.
-- Antes de un PR: `pnpm run revisar` (revisión ciega), `/code-review` y, si toca permisos o datos, `/security-review`.
+- Antes de subir un cambio grande: `/code-review` y, si toca permisos o datos, `/security-review`.

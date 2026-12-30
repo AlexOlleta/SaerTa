@@ -24,7 +24,7 @@ packages/integrations/  adaptadores de Google (login, Classroom y lectura de Dri
 packages/data/          almacenes (sesiones y permiso de Google, en memoria; descargas y correcciones, en la carpeta local)
 packages/files/         entregas a texto o imagen sin metadatos; Markdown para el visor
 packages/fixtures/      datos inventados
-scripts/                escáner de datos personales, revisión independiente
+scripts/                escáneres de datos personales y de secretos, logo
 docs/                   adr, specs, guias, estándares
 ```
 
@@ -38,7 +38,7 @@ docs/                   adr, specs, guias, estándares
 - `pnpm run e2e` · Playwright + axe contra la compilación (rutas en `apps/web/e2e/rutas.ts`)
 - `pnpm run typecheck` · `pnpm run lint` / `pnpm run formatear` (Biome)
 - `pnpm run escanear --all` · datos personales en todo el proyecto
-- `pnpm run secretos` y `pnpm run revisar` · necesitan git
+- `pnpm run secretos` · gitleaks sobre lo preparado; necesita git
 
 ## Reglas de oro
 

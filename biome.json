@@ -8,7 +8,6 @@
       "!**/.svelte-kit",
       "!**/build",
       "!**/dist",
-      "!**/.revisiones",
       "!**/test-results",
       "!**/playwright-report",
       "!**/reports",

@@ -12,7 +12,6 @@ const CARPETAS = new Set([
   '.stryker-tmp',
   'playwright-report',
   'test-results',
-  '.revisiones',
   '.claude',
 ]);
 const FICHEROS = /^(\.env(\.(?!example$).+)?|\.datos-sensibles\.local)$/;
