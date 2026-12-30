@@ -1,4 +1,5 @@
 <script lang="ts">
+import ActionIcon from '#lib/components/ActionIcon.svelte';
 import type { ExtensionChannel } from '#lib/extension-channel.svelte.ts';
 import { t } from '#lib/i18n/t.ts';
 
@@ -22,7 +23,7 @@ const total = $derived(sending?.total ?? 0);
   {/if}
 </div>
 {#if sending?.running && !sending.stopping}
-  <button type="button" class="secondary" onclick={extension.stop}>{t('send.stop')}</button>
+  <button type="button" class="secondary" onclick={extension.stop}><ActionIcon name="stop" />{t('send.stop')}</button>
 {/if}
 {#if problems.length > 0}
   <h3>{t('send.problems')}</h3>

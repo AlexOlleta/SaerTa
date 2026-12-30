@@ -1,4 +1,5 @@
 <script lang="ts">
+import ActionIcon from '#lib/components/ActionIcon.svelte';
 import { t } from '#lib/i18n/t.ts';
 import type { PageProps } from './$types';
 
@@ -26,5 +27,5 @@ const messages = {
 </ul>
 <p>{t('connect.limits')}</p>
 <a class="button" href={data.start} data-sveltekit-reload data-sveltekit-preload-data="off">
-  {t(data.reason ? 'connect.retry' : 'connect.button')}
+  <ActionIcon name={data.reason ? 'refresh' : 'classroom'} />{t(data.reason ? 'connect.retry' : 'connect.button')}
 </a>

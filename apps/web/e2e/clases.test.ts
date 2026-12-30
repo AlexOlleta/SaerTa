@@ -14,7 +14,9 @@ test('de Mis clases a las entregas de una tarea con rúbrica', async ({ page }) 
   await page.getByRole('listitem').filter({ hasText: clase.course.section }).getByRole('link').click();
 
   await expect(page.getByRole('link', { name: 'Carpeta de la clase en Drive' })).toBeVisible();
-  await expect(page.getByRole('navigation').getByRole('link', { name: 'Mis clases' })).toHaveText(/^<\sMis clases$/);
+  await expect(
+    page.getByRole('navigation', { name: 'Dónde estás' }).getByRole('link', { name: 'Mis clases' }),
+  ).toHaveText(/^<\sMis clases$/);
   const pendientes = tarea.submissions.filter((s) => s.status === 'turnedIn').length;
   const fila = page.getByRole('listitem').filter({ hasText: tarea.work.title });
   await expect(fila).toContainText(`${pendientes} entregada`);

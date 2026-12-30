@@ -24,5 +24,6 @@ Fuentes: [notas](https://developers.google.com/workspace/classroom/reference/res
 
 ## Por decidir
 
+- Copia de una tarea en Drive (`copia-drive.md`, ADR 0015): hecha y probada con Google (2026-12-30).
 - Los códigos, en el ADR 0008; las correcciones, en el ADR 0009.
 - Forms: las respuestas no están en la carpeta de Drive de la tarea y necesitan su propia API (fase 5).

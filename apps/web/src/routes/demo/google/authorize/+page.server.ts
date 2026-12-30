@@ -1,6 +1,6 @@
 // Google falso del modo demo: elegir cuenta al entrar y permitir o denegar los permisos de Classroom.
 // Con el modo apagado, 404.
-import { CLASSROOM_SCOPES, DRIVE_SCOPE, type FakeAuthorizeRequest } from '@saerta/integrations';
+import { CLASSROOM_SCOPES, DRIVE_COPY_SCOPE, DRIVE_SCOPE, type FakeAuthorizeRequest } from '@saerta/integrations';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { callbackPath } from '#lib/server/auth/login.ts';
 import { classroomCallbackPath } from '#lib/server/classroom/connect.ts';
@@ -38,6 +38,7 @@ export const load: PageServerLoad = ({ url }) => {
     valid: result.ok && (!consent || account !== null),
     consentEmail: account?.email ?? null,
     asksDrive: result.ok && result.request.scopes.includes(DRIVE_SCOPE),
+    asksCopy: result.ok && result.request.scopes.includes(DRIVE_COPY_SCOPE),
     accounts: result.ok && !consent ? demo.accounts.map(({ subject, name, email }) => ({ subject, name, email })) : [],
   };
 };

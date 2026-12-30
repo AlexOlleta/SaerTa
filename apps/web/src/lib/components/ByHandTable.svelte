@@ -123,7 +123,7 @@ const nameOf = (work: Work) => work.name || t('submissions.formerStudent');
         {/if}
       </p>
     {/if}
-    <BusyButton busy={validating.busy}>{t('together.validate', { count: chosen.length })}</BusyButton>
+    <BusyButton busy={validating.busy} icon="validate">{t('together.validate', { count: chosen.length })}</BusyButton>
   </fieldset>
   <!-- Fuera del cuadro, que se esconde al quedarse sin nadie marcado. -->
   <div role="status">

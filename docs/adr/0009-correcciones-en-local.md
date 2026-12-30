@@ -1,6 +1,6 @@
 # ADR 0009 · Correcciones en la carpeta privada
 
-- Estado: aceptado · 2026-12-24. Amplía el ADR 0008.
+- Estado: aceptado · 2026-12-24. Amplía el ADR 0008. La copia en Drive, en el ADR 0015.
 
 ## Decisión
 

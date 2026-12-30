@@ -7,7 +7,7 @@
 
 .handover {
   border: 1px solid var(--color-border);
-  border-left: 0.5rem solid #8a979b;
+  border-left: 0.5rem solid var(--color-unplaced);
   border-radius: var(--radius-large);
   background: var(--color-surface);
 }
@@ -17,7 +17,7 @@
 }
 
 .placed-check {
-  border-left-color: #b3261e;
+  border-left-color: var(--color-wrong);
 }
 
 .card-line {
@@ -56,10 +56,6 @@
 
 .phase-send {
   align-items: center;
-}
-
-.play {
-  margin-right: 0.25rem;
 }
 
 /* Como las demás fases, pero plegada. */

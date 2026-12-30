@@ -170,5 +170,5 @@ function unmarkOne(event: MouseEvent & { currentTarget: HTMLButtonElement }, id:
       {t(`review.error.${failure}`, { points: maxPoints === null ? '' : formatNumber(maxPoints) })}
     </p>
   {/if}
-  <BusyButton busy={validating.busy}>{t('review.validate')}</BusyButton>
+  <BusyButton busy={validating.busy} icon="validate">{t('review.validate')}</BusyButton>
 </form>

@@ -14,6 +14,7 @@ import {
 } from '@saerta/domain';
 import { convertFile, readingPlan } from '@saerta/files';
 import { type ClassroomClient, ClassroomError, type DriveClient, DriveError } from '@saerta/integrations';
+import { inParallel } from '#lib/server/in-parallel.ts';
 import { imageMark } from '#lib/work-images.ts';
 
 export interface DownloadDeps {
@@ -38,7 +39,6 @@ type Target = Omit<DownloadRequest, 'includeReturned'>;
 export type DownloadFailure = 'ocupada' | 'drive' | 'carpeta';
 export type DownloadResult = { ok: true; submissions: number } | { ok: false; reason: DownloadFailure };
 
-const PARALLEL = 4;
 const running = new Set<string>();
 const runningKey = ({ owner, courseId, workId }: TaskKey) => JSON.stringify([owner, courseId, workId]);
 
@@ -106,24 +106,6 @@ async function readAttachment(
     notes.add(error.code === 'too_big' ? 'tooBig' : 'unreadable');
     return [];
   }
-}
-
-/** Hace `work` con cada elemento, unos pocos a la vez. Tras un fallo no empieza más y espera a los que van. */
-async function inParallel<T>(items: readonly T[], work: (item: T) => Promise<void>): Promise<void> {
-  const queue = [...items];
-  const worker = async () => {
-    for (let item = queue.shift(); item !== undefined; item = queue.shift()) {
-      try {
-        await work(item);
-      } catch (error) {
-        queue.length = 0;
-        throw error;
-      }
-    }
-  };
-  const results = await Promise.allSettled(Array.from({ length: PARALLEL }, worker));
-  const failed = results.find((r) => r.status === 'rejected');
-  if (failed) throw failed.reason;
 }
 
 function withCodes(task: TaskDownload, submissions: readonly Submission[], randomInt: DownloadDeps['randomInt']) {
@@ -241,9 +223,12 @@ async function isSame(
 
 /**
  * Una sola cosa a la vez por tarea: la descarga guarda la tarea entera. Los fallos de Classroom se lanzan
- * (los resuelve `readClassroom`); el resto vuelve como motivo.
+ * (los resuelve `readClassroom`); el resto vuelve como motivo. Vale también para las copias.
  */
-async function exclusive(request: Target, work: () => Promise<DownloadResult>): Promise<DownloadResult> {
+export async function exclusive<T>(
+  request: Target,
+  work: () => Promise<T>,
+): Promise<T | { ok: false; reason: DownloadFailure }> {
   const key = runningKey(request);
   if (running.has(key)) return { ok: false, reason: 'ocupada' };
   running.add(key);
@@ -269,7 +254,7 @@ export function assignCodes(
   { classroom, store, randomInt }: Pick<DownloadDeps, 'classroom' | 'store' | 'randomInt'>,
   request: Target,
 ): Promise<DownloadResult> {
-  return exclusive(request, async () => {
+  return exclusive<DownloadResult>(request, async () => {
     const { accessToken, owner } = request;
     const course = await classroom.getCourse(accessToken, request.courseId);
     const work = await classroom.getCourseWork(accessToken, course.id, request.workId);

@@ -8,33 +8,30 @@ import { JsonFile } from '../json-file';
 export const PRIVATE_FOLDER = '_no-compartir';
 const FILE_NAME = /^T\d{2,}-A\d{2,}(-\d+)?\.(md|txt|pdf|jpg|png|webp)$/;
 
-const indexSchema = z.object({
-  version: z.literal(1),
-  tasks: z.array(
+export const storedTaskSchema = z.object({
+  owner: z.string().min(1),
+  courseId: z.string().min(1),
+  workId: z.string().min(1),
+  number: z.number().int().positive(),
+  downloadedAt: z.iso.datetime().nullable(),
+  submissions: z.array(
     z.object({
-      owner: z.string().min(1),
-      courseId: z.string().min(1),
-      workId: z.string().min(1),
-      number: z.number().int().positive(),
-      downloadedAt: z.iso.datetime().nullable(),
-      submissions: z.array(
-        z.object({
-          submissionId: z.string().min(1),
-          code: z.number().int().positive(),
-          files: z.array(z.string().regex(FILE_NAME)),
-          notes: z.array(z.string()),
-          // Lo guardado antes de pedir la revisión no lo lleva.
-          reviewed: z.array(z.string()).default([]),
-        }),
-      ),
+      submissionId: z.string().min(1),
+      code: z.number().int().positive(),
+      files: z.array(z.string().regex(FILE_NAME)),
+      notes: z.array(z.string()),
+      // Lo guardado antes de pedir la revisión no lo lleva.
+      reviewed: z.array(z.string()).default([]),
     }),
   ),
+  copy: z.string().optional(),
 });
+const indexSchema = z.object({ version: z.literal(1), tasks: z.array(storedTaskSchema) });
 type Index = z.infer<typeof indexSchema>;
 
 const same = (a: TaskKey, b: TaskKey) => a.owner === b.owner && a.courseId === b.courseId && a.workId === b.workId;
 
-function toDownload({ downloadedAt, submissions, ...task }: Index['tasks'][number]): TaskDownload {
+export function toDownload({ downloadedAt, submissions, ...task }: Index['tasks'][number]): TaskDownload {
   return {
     ...task,
     downloadedAt: downloadedAt ? new Date(downloadedAt) : null,
@@ -63,12 +60,16 @@ export class FileDownloadStore {
     return task ? toDownload(task) : null;
   }
 
-  /** La tarea guardada o una nueva con el siguiente número, que nunca se reutiliza. */
-  findOrCreate(key: TaskKey): Promise<TaskDownload> {
+  /**
+   * La tarea guardada o una nueva con el siguiente número, que nunca se reutiliza.
+   * `wanted`: el que tenía en otro ordenador; se le da si aquí está libre.
+   */
+  findOrCreate(key: TaskKey, wanted?: number): Promise<TaskDownload> {
     return this.#index.change((index) => {
       let task = index.tasks.find((t) => same(t, key));
       if (!task) {
-        const number = Math.max(0, ...index.tasks.map((t) => t.number)) + 1;
+        const used = index.tasks.map((t) => t.number);
+        const number = wanted && !used.includes(wanted) ? wanted : Math.max(0, ...used) + 1;
         const { owner, courseId, workId } = key;
         task = { owner, courseId, workId, number, downloadedAt: null, submissions: [] };
         index.tasks.push(task);

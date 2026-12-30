@@ -1,11 +1,12 @@
 import { GoogleAccessStore } from '@saerta/data';
-import { CLASSROOM_SCOPES, DRIVE_SCOPE } from '@saerta/integrations';
+import { CLASSROOM_SCOPES, DRIVE_COPY_SCOPE, DRIVE_SCOPE } from '@saerta/integrations';
 import { describe, expect, it, vi } from 'vitest';
 import { claimsFor, config, NOW, ORIGIN } from '../auth/auth.testing';
 import {
   type ConnectDeps,
   connectPath,
   connectReason,
+  copyPath,
   drivePath,
   finishClassroomAuth,
   parseClassroomFlow,
@@ -32,7 +33,9 @@ function setup({ claims = {}, scopes = [...CLASSROOM_SCOPES] as string[], fail =
     now: () => NOW,
   };
   async function connect(query: Record<string, string> = {}, returnTo = TASK, drive = false) {
-    const { flow } = await startClassroomAuth(config, 'docente.prueba@centro.test', ORIGIN, returnTo, drive);
+    const { flow } = await startClassroomAuth(config, 'docente.prueba@centro.test', ORIGIN, returnTo, {
+      ask: drive ? 'drive' : null,
+    });
     nonce = flow.nonce;
     const params = new URLSearchParams({ state: flow.state, code: 'codigo', ...query });
     const cookie = parseClassroomFlow(serializeClassroomFlow(flow));
@@ -111,7 +114,9 @@ describe('Drive permission', () => {
 
   it('is only asked for when downloading', async () => {
     expect(drivePath(DOWNLOAD)).toBe(`/auth/classroom?${new URLSearchParams({ volver: DOWNLOAD, drive: '1' })}`);
-    const { location } = await startClassroomAuth(config, 'docente.prueba@centro.test', ORIGIN, DOWNLOAD, true);
+    const { location } = await startClassroomAuth(config, 'docente.prueba@centro.test', ORIGIN, DOWNLOAD, {
+      ask: 'drive',
+    });
     expect(new URL(location).searchParams.get('scope')).toBe(['openid', ...all].join(' '));
   });
 
@@ -139,9 +144,32 @@ describe('Drive permission', () => {
   });
 });
 
+describe('copy permission', () => {
+  const COPY = `${TASK}/copia`;
+
+  it('is asked for on its own, keeping what the session already had', async () => {
+    expect(copyPath(COPY)).toBe(`/auth/classroom?${new URLSearchParams({ volver: COPY, copia: '1' })}`);
+    const scopes = async (held: ('drive' | 'copy')[]) => {
+      const options = { ask: 'copy' as const, held };
+      const { location } = await startClassroomAuth(config, 'docente.prueba@centro.test', ORIGIN, COPY, options);
+      return (new URL(location).searchParams.get('scope') ?? '').split(' ').slice(1);
+    };
+    expect(await scopes([])).toEqual([...CLASSROOM_SCOPES, DRIVE_COPY_SCOPE]);
+    expect(await scopes(['drive'])).toEqual([...CLASSROOM_SCOPES, DRIVE_SCOPE, DRIVE_COPY_SCOPE]);
+  });
+
+  it('is remembered apart from reading Drive', async () => {
+    const { access, connect } = setup({ scopes: [...CLASSROOM_SCOPES, DRIVE_COPY_SCOPE] });
+    await connect({}, COPY);
+    expect(await access.canCopyToDrive(session.token, NOW)).toBe(true);
+    expect(await access.canReadDrive(session.token, NOW)).toBe(false);
+  });
+});
+
 describe('return path', () => {
   it('only accepts class pages of the app', () => {
-    for (const ok of ['/clases', '/clases/abc_1-2', TASK, `${TASK}/descarga`]) expect(safeReturnPath(ok)).toBe(ok);
+    for (const ok of ['/clases', '/clases/abc_1-2', TASK, `${TASK}/descarga`, `${TASK}/copia`])
+      expect(safeReturnPath(ok)).toBe(ok);
     for (const bad of [
       null,
       '',

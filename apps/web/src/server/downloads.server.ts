@@ -1,9 +1,10 @@
 // Drive real o el inventado del modo demo, y la carpeta local de descargas (ADR 0007 y 0008).
-import { randomInt } from 'node:crypto';
+import { randomInt, randomUUID } from 'node:crypto';
 import { homedir } from 'node:os';
 import { FileCorrectionStore, FileDownloadStore } from '@saerta/data';
-import { type ClassroomClient, createDriveClient } from '@saerta/integrations';
+import { type ClassroomClient, createDriveClient, createDriveCopyClient } from '@saerta/integrations';
 import { error } from '@sveltejs/kit';
+import type { CopyDeps } from '#lib/server/copies/copy.ts';
 import type { CorrectionDeps } from '#lib/server/correction/load.ts';
 import { findProjectRoot, readDownloadsFolder } from '#lib/server/downloads/config.ts';
 import type { DownloadDeps } from '#lib/server/downloads/download.ts';
@@ -11,6 +12,7 @@ import { getAuthDeps, getDemo } from '#server/auth.server.ts';
 import * as env from '$app/env/private';
 
 const drive = createDriveClient();
+const copies = createDriveCopyClient();
 let store: FileDownloadStore | null = null;
 let corrections: FileCorrectionStore | null = null;
 
@@ -48,3 +50,9 @@ export function correctionDeps(classroom: ClassroomClient): CorrectionDeps {
   if (!store || !corrections) throw new Error('initDownloads() no se ha ejecutado');
   return { classroom, store, corrections, now: getAuthDeps().now };
 }
+
+export const copyDeps = (classroom: ClassroomClient): CopyDeps => ({
+  ...correctionDeps(classroom),
+  copies: getDemo()?.copies ?? copies,
+  newId: () => randomUUID(),
+});

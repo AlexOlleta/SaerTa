@@ -1,6 +1,6 @@
 # ADR 0008 · Qué se guarda en el ordenador y dónde
 
-- Estado: aceptado · 2026-12-24. Concreta el ADR 0002. El nombre de la carpeta, en el ADR 0014.
+- Estado: aceptado · 2026-12-24. Concreta el ADR 0002. La copia en Drive, en el ADR 0015. El nombre de la carpeta, en el ADR 0014.
 
 ## Decisión
 

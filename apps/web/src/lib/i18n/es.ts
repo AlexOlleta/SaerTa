@@ -1,6 +1,8 @@
 // Textos de la interfaz en español. Se usan con `t('clave')`; `{nombre}` se sustituye al pintar.
+import { copy } from './es-copy';
 import { download } from './es-download';
 import { handover } from './es-handover';
+import { help } from './es-help';
 
 export const es = {
   'app.name': 'SaerTa',
@@ -229,6 +231,8 @@ export const es = {
   'copy.failed': 'No se ha podido copiar. Selecciónalo y cópialo a mano.',
   ...download,
   ...handover,
+  ...help,
+  ...copy,
   'login.title': 'Acceso',
   'login.heading': 'Entra en SaerTa',
   'login.intro': 'Automatiza tareas de Classroom',

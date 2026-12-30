@@ -23,14 +23,15 @@ Menú → **Google Auth Platform** (o busca "Google Auth Platform"). Si es la pr
 3. **Información de contacto:** el mismo grupo de TIC.
 4. Acepta la política de datos de usuario de las API de Google y pulsa **Crear**.
 
-En **Acceso a datos**, **Añadir o quitar permisos** y añade estos cuatro, todos de **solo lectura**:
+En **Acceso a datos**, **Añadir o quitar permisos** y añade estos cinco. Los cuatro primeros son de **solo lectura**:
 
 - `https://www.googleapis.com/auth/classroom.courses.readonly` (clases)
 - `https://www.googleapis.com/auth/classroom.coursework.students.readonly` (tareas, entregas y rúbricas)
 - `https://www.googleapis.com/auth/classroom.rosters.readonly` (nombres del alumnado)
 - `https://www.googleapis.com/auth/drive.readonly` (archivos entregados; ver ADR 0007)
+- `https://www.googleapis.com/auth/drive.file` (guardar copias en Drive; solo alcanza lo que crea la app; ver ADR 0015)
 
-Al entrar, la app solo pide `openid`, `email` y `profile`; los de Classroom, al pulsar **Conectar con Classroom**. El de Drive se pide aparte, la primera vez que descargas trabajos. No hace falta Education Plus.
+Al entrar, la app solo pide `openid`, `email` y `profile`; los de Classroom, al pulsar **Conectar con Classroom**. El de Drive se pide aparte, la primera vez que descargas trabajos, y el de guardar copias, la primera vez que usas **Copia en Drive**. No hace falta Education Plus.
 
 En **API y servicios → Biblioteca**, busca **Google Classroom API** y **Google Drive API** y pulsa **Habilitar** en cada una.
 

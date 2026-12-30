@@ -8,6 +8,9 @@ import '../styles/fichas.css';
 import '../styles/pasos.css';
 import '../styles/acceso.css';
 import '../styles/anchura.css';
+import '../styles/ayuda.css';
+import ActionIcon from '#lib/components/ActionIcon.svelte';
+import MainMenu from '#lib/components/MainMenu.svelte';
 import { t } from '#lib/i18n/t.ts';
 import type { LayoutProps } from './$types';
 
@@ -20,9 +23,10 @@ const year = new Date().getFullYear();
 <header class="site-header">
   <a class="brand" href="/"><img src="/logo.svg" alt={t('app.name')} width="135" height="48" /></a>
   {#if data.user}
+    <MainMenu />
     <span class="user-name">{data.user.displayName}</span>
     <form method="POST" action="/auth/logout">
-      <button type="submit">{t('layout.logout')}</button>
+      <button type="submit"><ActionIcon name="logout" />{t('layout.logout')}</button>
     </form>
   {/if}
 </header>

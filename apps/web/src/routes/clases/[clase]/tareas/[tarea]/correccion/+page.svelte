@@ -54,7 +54,7 @@ const shown = $derived(form && 'prepared' in form && form.prepared ? form.prepar
 {#if validated && validated.done > 0}
   <p>
     {t('correction.validatedCount', { done: validated.done, total: validated.total })}
-    <ButtonLink href="{task}/devolucion" secondary={data.progress.current === 'validate'}>{t('steps.next.publish')}</ButtonLink>
+    <ButtonLink href="{task}/devolucion" icon="publish" secondary={data.progress.current === 'validate'}>{t('steps.next.publish')}</ButtonLink>
   </p>
 {/if}
 
@@ -101,7 +101,7 @@ const shown = $derived(form && 'prepared' in form && form.prepared ? form.prepar
         {t(`correction.error.${failure.failure}`, { max: formatNumber(data.maxGuidance) })}
       </p>
     {/if}
-    <BusyButton busy={preparing.busy} disabled={!canAsk}>{t('correction.prepare')}</BusyButton>
+    <BusyButton busy={preparing.busy} disabled={!canAsk} icon="ai">{t('correction.prepare')}</BusyButton>
   </form>
 
   <h2>{t('correction.copyTitle')}</h2>
@@ -124,7 +124,7 @@ const shown = $derived(form && 'prepared' in form && form.prepared ? form.prepar
     {#if failure?.step === 'read'}
       <p class="notice" role="alert">{t(`correction.error.${failure.failure}`)}</p>
     {/if}
-    <BusyButton busy={reading.busy}>{t('correction.read')}</BusyButton>
+    <BusyButton busy={reading.busy} icon="paste">{t('correction.read')}</BusyButton>
   </form>
 
   <!-- Junto a la respuesta pegada: arriba quedaría fuera de la vista. -->
@@ -140,7 +140,7 @@ const shown = $derived(form && 'prepared' in form && form.prepared ? form.prepar
         {/if}
         {#if form.reply.discarded > 0}<p>{t('correction.discarded', { count: form.reply.discarded })}</p>{/if}
         {#if firstProposal}
-          <p><ButtonLink href="{task}/correccion/{firstProposal.code}">{t('correction.startReview')}</ButtonLink></p>
+          <p><ButtonLink href="{task}/correccion/{firstProposal.code}" icon="look">{t('correction.startReview')}</ButtonLink></p>
         {/if}
       </div>
     {:else if form && 'cleared' in form}
@@ -166,7 +166,7 @@ const shown = $derived(form && 'prepared' in form && form.prepared ? form.prepar
     <summary>{t('correction.clear')}</summary>
     <form method="POST" action="?/borrar" use:enhance={clearing.submit}>
       <p>{t('correction.clearHelp')}</p>
-      <BusyButton busy={clearing.busy} secondary>{t('correction.clearButton')}</BusyButton>
+      <BusyButton busy={clearing.busy} icon="remove" secondary>{t('correction.clearButton')}</BusyButton>
     </form>
   </details>
 {/if}

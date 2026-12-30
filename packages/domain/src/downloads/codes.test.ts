@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { pickCodes, submissionCode, taskCode } from './codes';
+import { pickCodes, recode, submissionCode, taskCode } from './codes';
 
 describe('codes', () => {
+  it('moves every code of a task to another number, and nothing else', () => {
+    expect(recode('T01-A07-2.jpg', 1, 12)).toBe('T12-A07-2.jpg');
+    expect(recode('[T01-A07] y T01-A120\nT01-A08', 1, 3)).toBe('[T03-A07] y T03-A120\nT03-A08');
+    expect(recode('T01-A7 XT01-A07 T02-A07 T01', 1, 3)).toBe('T01-A7 XT01-A07 T02-A07 T01');
+  });
+
   it('names tasks and submissions', () => {
     expect(taskCode(1)).toBe('T01');
     expect(submissionCode(12, 7)).toBe('T12-A07');

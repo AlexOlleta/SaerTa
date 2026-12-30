@@ -1,6 +1,7 @@
 <script lang="ts">
 import type { Phase } from '@saerta/domain';
 import { untrack } from 'svelte';
+import ActionIcon from '#lib/components/ActionIcon.svelte';
 import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 import BusyButton from '#lib/components/BusyButton.svelte';
 import CheckAll from '#lib/components/CheckAll.svelte';
@@ -161,7 +162,7 @@ const tags = (code: string) => (scheduled.includes(code) ? [t('handover.schedule
   <SendStatus taskKey={data.taskKey} {extension} {failure} />
 
   <div class="actions">
-    <BusyButton type="button" busy={checking} onclick={check} secondary small>
+    <BusyButton type="button" busy={checking} onclick={check} icon="refresh" secondary small>
       {t('handover.check')}<span class="visually-hidden"> {t('handover.checkHelp')}</span>
     </BusyButton>
     {#if all.length > 1}
@@ -195,7 +196,7 @@ const tags = (code: string) => (scheduled.includes(code) ? [t('handover.schedule
           {/if}
           {#if fillable.length > 0}
             <button type="button" disabled={toFill.length === 0} onclick={() => extension.fill($state.snapshot(toFill))}>
-              {t('extension.send', { count: toFill.length })}
+              <ActionIcon name="publish" />{t('extension.send', { count: toFill.length })}
             </button>
           {/if}
           {#if canSend && commentOnly.length > 0}
@@ -205,7 +206,7 @@ const tags = (code: string) => (scheduled.includes(code) ? [t('handover.schedule
               disabled={toComment.length === 0}
               onclick={() => dialog?.review(toComment, 'comment', changed)}
             >
-              {t('send.commentOnly', { count: toComment.length })}
+              <ActionIcon name="publish" />{t('send.commentOnly', { count: toComment.length })}
             </button>
           {/if}
         </div>
@@ -221,10 +222,7 @@ const tags = (code: string) => (scheduled.includes(code) ? [t('handover.schedule
             />
           {/if}
           <button type="button" disabled={chosen.length === 0} onclick={() => dialog?.review(chosen)}>
-            <svg class="play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
-              <path d="M2 1l11 6-11 6z" fill="currentColor" />
-            </svg>
-            {t('send.review', { count: chosen.length })}
+            <ActionIcon name="send" />{t('send.review', { count: chosen.length })}
           </button>
         </div>
       {/if}

@@ -1,5 +1,6 @@
 <script lang="ts">
 import { busyForm } from '#lib/busy-form.svelte.ts';
+import ActionIcon from '#lib/components/ActionIcon.svelte';
 import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 import BusyButton from '#lib/components/BusyButton.svelte';
 import ButtonLink from '#lib/components/ButtonLink.svelte';
@@ -21,9 +22,10 @@ let saving = $state(0);
 const working = $derived(downloading.busy);
 </script>
 
-{#snippet remove()}
+{#snippet others()}
+  <ButtonLink href="{task}/copia" icon="drive" secondary>{t('copy.link')}</ButtonLink>
   {#if data.rows.length > 0}
-    <BusyButton form="borrar-ficheros" busy={removing.busy} disabled={working} secondary>{t('download.remove')}</BusyButton>
+    <BusyButton form="borrar-ficheros" busy={removing.busy} disabled={working} icon="remove" secondary>{t('download.remove')}</BusyButton>
   {/if}
 {/snippet}
 
@@ -66,19 +68,18 @@ const working = $derived(downloading.busy);
       </p>
     {/if}
     <div class="actions">
-      <BusyButton busy={working} disabled={removing.busy}>
-        {t(data.folder ? 'download.again' : 'download.button')}
+      <BusyButton busy={working} disabled={removing.busy} icon="download">{t(data.folder ? 'download.again' : 'download.button')}
       </BusyButton>
-      {@render remove()}
+      {@render others()}
     </div>
   </form>
 {:else}
   <p>{t('download.permission')}</p>
   <div class="actions">
     <a class="button" href={data.connect} data-sveltekit-reload data-sveltekit-preload-data="off">
-      {t('download.connect')}
+      <ActionIcon name="drive" />{t('download.connect')}
     </a>
-    {@render remove()}
+    {@render others()}
   </div>
 {/if}
 
@@ -142,7 +143,7 @@ const working = $derived(downloading.busy);
     {:else if data.progress.toReview > 0}
       <p>{t('download.toReview', { count: data.progress.toReview })}</p>
     {:else}
-      <p><ButtonLink href="{task}/correccion">{t('steps.next.validate')}</ButtonLink></p>
+      <p><ButtonLink href="{task}/correccion" icon="validate">{t('steps.next.validate')}</ButtonLink></p>
     {/if}
   </div>
   <form id="borrar-ficheros" method="POST" action="?/borrar" use:enhance={removing.submit}></form>

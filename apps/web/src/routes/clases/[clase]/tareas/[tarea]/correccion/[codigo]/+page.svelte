@@ -92,7 +92,7 @@ let share = $state<number | null>(null);
     {#if data.validation}
       <form method="POST" action="?/reabrir" use:enhance={reopening.submit}>
         <p class="muted">{t('review.reopenHelp')}</p>
-        <BusyButton busy={reopening.busy} secondary>{t('review.reopen')}</BusyButton>
+        <BusyButton busy={reopening.busy} icon="undo" secondary>{t('review.reopen')}</BusyButton>
       </form>
     {/if}
   </section>

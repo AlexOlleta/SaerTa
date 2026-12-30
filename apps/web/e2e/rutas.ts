@@ -11,6 +11,7 @@ const tareas = `/clases/${conTareas?.course.id}`;
 const rutasConSesion = [
   '/classroom/conectar?motivo=permiso',
   '/clases',
+  '/ayuda',
   tareas,
   `/clases/${sinTareas?.course.id}`,
   // Con rúbrica, pregunta corta y sin entregas en un filtro.
@@ -18,6 +19,7 @@ const rutasConSesion = [
   `${tareas}/tareas/${conTareas?.work[0]?.work.id}?estado=devueltas`,
   `${tareas}/tareas/${conTareas?.work[0]?.work.id}/descarga`,
   `${tareas}/tareas/${conTareas?.work[0]?.work.id}/correccion`,
+  `${tareas}/tareas/${conTareas?.work[0]?.work.id}/copia`,
   `${tareas}/tareas/${conTareas?.work[0]?.work.id}/devolucion`,
   `${tareas}/tareas/${conTareas?.work[3]?.work.id}/correccion`,
 ];

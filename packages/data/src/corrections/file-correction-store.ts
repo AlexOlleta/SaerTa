@@ -46,7 +46,7 @@ const correctionSchema = z.object({
   passedAt: date.nullable().default(null),
   published: z.object({ at: date, comment: z.string().nullable(), sure: z.boolean() }).nullable().default(null),
 });
-const fileSchema = z.object({
+export const correctionFileSchema = z.object({
   version: z.literal(1),
   owner: id,
   courseId: id,
@@ -64,7 +64,8 @@ const fileSchema = z.object({
     .nullable()
     .default(null),
 });
-type Content = z.infer<typeof fileSchema>;
+type Content = z.infer<typeof correctionFileSchema>;
+export type CorrectionContent = Content;
 
 type Task = TaskKey & Pick<TaskDownload, 'number'>;
 
@@ -85,7 +86,7 @@ export class FileCorrectionStore {
     if (!file) {
       const path = join(this.#folder, `${taskCode(task.number)}.json`);
       const { owner, courseId, workId } = task;
-      file = new JsonFile(path, fileSchema, () => ({
+      file = new JsonFile(path, correctionFileSchema, () => ({
         version: 1,
         owner,
         courseId,
@@ -149,11 +150,23 @@ export class FileCorrectionStore {
   async findSchedule(scheduleId: string): Promise<{ schedule: Schedule; corrections: Correction[] } | null> {
     const names = await readdir(this.#folder).catch(() => [] as string[]);
     for (const name of names.filter((n) => /^T\d+\.json$/.test(n))) {
-      const file = new JsonFile<Content | null>(join(this.#folder, name), fileSchema, () => null);
+      const file = new JsonFile<Content | null>(join(this.#folder, name), correctionFileSchema, () => null);
       const content = await file.read();
       if (content?.schedule?.id === scheduleId) return { schedule: content.schedule, corrections: content.corrections };
     }
     return null;
+  }
+
+  /** Todo lo de una tarea, para la copia de Drive. */
+  async content(task: Task): Promise<Content> {
+    return this.#check(await this.#file(task).read(), task);
+  }
+
+  /** Sustituye todo lo de la tarea por lo de una copia. */
+  replace(task: Task, { corrections, guidance }: Content): Promise<void> {
+    return this.#file(task).change((content) => {
+      Object.assign(this.#check(content, task), { corrections, guidance, schedule: null });
+    });
   }
 
   clear(task: Task): Promise<void> {

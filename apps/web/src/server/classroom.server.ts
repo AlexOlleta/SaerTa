@@ -7,7 +7,7 @@ import {
   exchangeCodeForAccess,
 } from '@saerta/integrations';
 import { error, redirect } from '@sveltejs/kit';
-import { type ConnectDeps, connectPath } from '#lib/server/classroom/connect.ts';
+import { type ConnectDeps, connectPath, type ExtraAccess } from '#lib/server/classroom/connect.ts';
 import { readFailure } from '#lib/server/classroom/pages.ts';
 import { getAuthDeps, getDemo } from '#server/auth.server.ts';
 
@@ -18,6 +18,15 @@ export const getGoogleAccess = () => access;
 
 export const canReadDrive = async ({ sessionToken }: App.Locals): Promise<boolean> =>
   sessionToken !== null && (await access.canReadDrive(sessionToken, getAuthDeps().now()));
+
+export const canCopyToDrive = async ({ sessionToken }: App.Locals): Promise<boolean> =>
+  sessionToken !== null && (await access.canCopyToDrive(sessionToken, getAuthDeps().now()));
+
+/** Los permisos aparte que ya tiene la sesión. */
+export async function heldAccess(locals: App.Locals): Promise<ExtraAccess[]> {
+  const [drive, copy] = [await canReadDrive(locals), await canCopyToDrive(locals)];
+  return [...(drive ? (['drive'] as const) : []), ...(copy ? (['copy'] as const) : [])];
+}
 
 export function connectDeps(): ConnectDeps {
   const { config, verifyIdToken, now } = getAuthDeps();

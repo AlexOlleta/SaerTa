@@ -5,10 +5,12 @@ import {
   type ClassroomClient,
   createFakeClassroom,
   createFakeDrive,
+  createFakeDriveCopy,
   createFakeOidc,
   createIdTokenVerifier,
   DEMO_CLIENT_ID,
   type DriveClient,
+  type DriveCopyClient,
   type FakeAccount,
   type FakeOidc,
 } from '@saerta/integrations';
@@ -24,6 +26,8 @@ export interface Demo {
   classroom: ClassroomClient;
   /** Los ficheros inventados de las entregas. */
   drive: DriveClient;
+  /** Donde se guardan las copias, en memoria. */
+  copies: DriveCopyClient;
   deps: AuthDeps;
 }
 
@@ -61,5 +65,6 @@ export async function createDemo(
     work.flatMap((w) => w.files.map((file) => [file.id, { ...file, ownerSubject: subjectOf(teacherId) }] as const)),
   );
   const drive = createFakeDrive({ files: new Map(files), accessTokenSubject: oidc.accessTokenSubject });
-  return { accounts, oidc, classroom, drive, deps };
+  const copies = createFakeDriveCopy({ accessTokenSubject: oidc.accessTokenSubject });
+  return { accounts, oidc, classroom, drive, copies, deps };
 }

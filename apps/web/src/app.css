@@ -16,6 +16,9 @@
   --color-done: #2e7d32;
   --color-pending: #e0a100;
   --color-waiting: #2b6cb0;
+  /* Cómo está una ficha en Classroom: sin poner, o con algo que no cuadra. */
+  --color-unplaced: #8a979b;
+  --color-wrong: #b3261e;
   --radius: 0.625rem;
   --radius-large: 1rem;
   accent-color: var(--color-primary);

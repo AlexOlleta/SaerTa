@@ -14,3 +14,7 @@ export function pickCodes(used: Iterable<number>, count: number, randomInt: (max
   for (let n = 1; n <= limit; n++) if (!taken.has(n)) free.push(n);
   return Array.from({ length: count }, () => free.splice(randomInt(free.length), 1)[0] as number);
 }
+
+/** Cambia el número de tarea en los códigos de un texto o de un nombre de fichero. */
+export const recode = (text: string, from: number, to: number): string =>
+  text.replace(new RegExp(`\\b${taskCode(from)}-A(?=\\d{2})`, 'g'), `${taskCode(to)}-A`);

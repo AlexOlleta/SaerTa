@@ -40,4 +40,6 @@ export interface TaskDownload extends TaskKey {
   number: number;
   downloadedAt: Date | null;
   submissions: DownloadedSubmission[];
+  /** La última copia de Drive guardada o traída por este ordenador (ADR 0015). */
+  copy?: string | undefined;
 }

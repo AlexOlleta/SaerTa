@@ -141,7 +141,7 @@ const submit: SubmitFunction = ({ cancel }) => {
   <form class="actions" method="POST" action="?/enviar" use:enhance={submit}>
     <input type="hidden" name="que" value={choice} />
     <input type="hidden" name="trabajos" value={chosenJson} />
-    <BusyButton {busy} disabled={chosen.length === 0}>{t('send.now')}</BusyButton>
+    <BusyButton {busy} disabled={chosen.length === 0} icon="send">{t('send.now')}</BusyButton>
     <button type="button" class="secondary" onclick={() => dialog?.close()}>{t('send.cancel')}</button>
   </form>
   {#if extension.plans}
@@ -154,7 +154,7 @@ const submit: SubmitFunction = ({ cancel }) => {
         <input type="hidden" name="trabajos" value={chosenJson} />
         <input type="hidden" name="cuando" value={when && new Date(when).toISOString()} />
         <label class="field">{t('schedule.when')} <input type="datetime-local" step="any" required bind:value={when} /></label>
-        <BusyButton {busy} disabled={chosen.length === 0} secondary>{t('schedule.do')}</BusyButton>
+        <BusyButton {busy} disabled={chosen.length === 0} icon="schedule" secondary>{t('schedule.do')}</BusyButton>
       </form>
       {#if badTime}<p class="notice" role="alert">{t('schedule.time')}</p>{/if}
       {#if scheduled}<p>{t('schedule.replaces')}</p>{/if}

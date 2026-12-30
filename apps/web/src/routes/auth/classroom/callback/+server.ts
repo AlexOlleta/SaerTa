@@ -18,6 +18,6 @@ export const GET: RequestHandler = async ({ url, cookies, locals }) => {
   const { connected, location } = await finishClassroomAuth(connectDeps(), url, flow, session);
   // Si no se conecta, la próxima vez se vuelve a explicar en vez de insistir con Google.
   if (connected) cookies.set(CLASSROOM_KNOWN_COOKIE, '1', classroomKnownCookieOptions);
-  else if (!flow?.drive) cookies.delete(CLASSROOM_KNOWN_COOKIE, { path: classroomKnownCookieOptions.path });
+  else if (!flow?.ask) cookies.delete(CLASSROOM_KNOWN_COOKIE, { path: classroomKnownCookieOptions.path });
   redirect(303, location);
 };

@@ -7,8 +7,8 @@ export const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const TIMEOUT_MS = 60_000;
 export const DRIVE_FILE_ID = /^[A-Za-z0-9_-]{1,200}$/;
 
-/** `unreadable`: borrado, sin acceso o fallo de Google con ese fichero. */
-export type DriveErrorCode = 'unauthorized' | 'api_disabled' | 'too_big' | 'unreadable';
+/** `unreadable`: borrado, sin acceso o fallo de Google con ese fichero. `full`: no queda espacio. */
+export type DriveErrorCode = 'unauthorized' | 'api_disabled' | 'too_big' | 'full' | 'unreadable';
 
 export class DriveError extends Error {
   constructor(readonly code: DriveErrorCode) {
@@ -27,16 +27,17 @@ const errorSchema = z.object({
   error: z.object({ errors: z.array(z.object({ reason: z.string().default('') })).default([]) }),
 });
 
-async function failure(response: Response): Promise<DriveError> {
+export async function driveFailure(response: Response): Promise<DriveError> {
   if (response.status === 401) return new DriveError('unauthorized');
   const parsed = errorSchema.safeParse(await response.json().catch(() => null));
   const reasons = parsed.success ? parsed.data.error.errors.map((e) => e.reason) : [];
   if (reasons.includes('accessNotConfigured')) return new DriveError('api_disabled');
+  if (reasons.includes('storageQuotaExceeded')) return new DriveError('full');
   return new DriveError(reasons.includes('exportSizeLimitExceeded') ? 'too_big' : 'unreadable');
 }
 
 /** Lee como mucho `MAX_FILE_BYTES`, diga lo que diga la cabecera. */
-async function readLimited(response: Response): Promise<Uint8Array> {
+export async function readLimited(response: Response): Promise<Uint8Array> {
   const chunks: Uint8Array[] = [];
   let size = 0;
   for await (const chunk of response.body ?? []) {
@@ -59,7 +60,7 @@ export function createDriveClient(): DriveClient {
         headers: { authorization: `Bearer ${token}` },
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
-      if (!response.ok) throw await failure(response);
+      if (!response.ok) throw await driveFailure(response);
       return await use(response);
     } catch (error) {
       throw error instanceof DriveError ? error : new DriveError('unreadable');

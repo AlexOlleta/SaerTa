@@ -2,7 +2,7 @@
 
 Cuaderno del profesor conectado a Google Classroom: ver clases y tareas, descargar entregas sin nombres, corregirlas con ayuda de IA y llevar notas, rúbrica y comentarios a Classroom.
 
-Estado: **fases 0, 1 y 2 hechas y probadas con Google** y **fase 3 y panel de copia de la 4 hechos**, falta probarlos (y el visor de la 2) con la clase de pruebas; **extensión de la fase 4 hecha y probada para rúbrica y nota**, **publicar comentarios y devolver, ahora o a una hora, hecho y probado** (`docs/specs/fase-4c.md`); solo en local (modo demo: `SAERTA_MODO_DEMO=1`). Ver `docs/specs/fases.md` y `docs/specs/fase-4.md`.
+Estado: **fases 0, 1 y 2 hechas y probadas con Google** y **fase 3 y panel de copia de la 4 hechos**, falta probarlos (y el visor de la 2) con la clase de pruebas; **extensión de la fase 4 hecha y probada para rúbrica y nota**, **publicar comentarios y devolver, ahora o a una hora, hecho y probado** (`docs/specs/fase-4c.md`); **copia de una tarea en Drive hecha y probada con Google** (`docs/specs/copia-drive.md`); solo en local (modo demo: `SAERTA_MODO_DEMO=1`). Ver `docs/specs/fases.md` y `docs/specs/fase-4.md`.
 
 ## Leer antes de trabajar
 

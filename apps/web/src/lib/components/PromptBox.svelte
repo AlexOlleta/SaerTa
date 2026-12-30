@@ -1,4 +1,5 @@
 <script lang="ts">
+import ActionIcon from '#lib/components/ActionIcon.svelte';
 import FolderPath from '#lib/components/FolderPath.svelte';
 import { t } from '#lib/i18n/t.ts';
 
@@ -42,5 +43,5 @@ async function copy() {
   {t('correction.prompt')}
   <textarea bind:this={box} rows="10" readonly spellcheck="false" value={prompt}></textarea>
 </label>
-<button type="button" onclick={copy}>{t('correction.copy')}</button>
+<button type="button" onclick={copy}><ActionIcon name="copy" />{t('correction.copy')}</button>
 <span role="status">{#if result}{t(`correction.${result}`)}{/if}</span>

@@ -123,6 +123,7 @@ test('el visor enseña las fotos y solo a quien da la clase', async ({ page }) =
   // Mientras se guarda, se dice; el botón sale al terminar.
   await avisos.last().uncheck();
   await expect(validar).toHaveCount(0);
+  await expect(page.getByText('Comprobando los avisos…')).toHaveCount(0);
   let seguir = () => {};
   const espera = new Promise<void>((resolve) => {
     seguir = resolve;
@@ -166,7 +167,7 @@ test('denegar Drive lo explica y deja seguir viendo las clases', async ({ page }
   await page.getByRole('link', { name: 'Dar permiso para leer Drive' }).click();
   await page.getByRole('button', { name: 'Denegar' }).click();
   await expect(page.getByRole('alert')).toContainText('Sin permiso para leer Drive');
-  await page.getByRole('link', { name: 'Mis clases' }).click();
+  await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Mis clases' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mis clases');
 });
 

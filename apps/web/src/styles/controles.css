@@ -65,6 +65,18 @@ button.small {
   stroke-linejoin: round;
 }
 
+/* El icono de un botón, delante de su texto. */
+.action-icon :is(svg, img) {
+  margin-right: 0.5rem;
+  vertical-align: -0.1875rem;
+}
+
+.small .action-icon :is(svg, img) {
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.375rem;
+}
+
 .icon-button {
   display: inline-flex;
   padding: 0.25rem;
@@ -157,7 +169,7 @@ button[aria-disabled="true"] {
   display: inline-block;
   width: 1em;
   height: 1em;
-  margin-right: 0.375rem;
+  margin-right: 0.5rem;
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: 50%;

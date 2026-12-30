@@ -55,13 +55,13 @@ const pending = $derived(data.notes.filter((n) => !data.reviewed.includes(n)));
         {#each pending as note (note)}<input type="hidden" name="aviso" value={note} />{/each}
         <input type="hidden" name="siguiente" value={data.next ?? ''} />
         {#if data.onlyNotes}<input type="hidden" name="ver" value="avisos" />{/if}
-        <BusyButton busy={reviewing.busy}>{t(data.next ? 'viewer.reviewedNext' : 'viewer.reviewedBack')}</BusyButton>
+        <BusyButton busy={reviewing.busy} icon="done">{t(data.next ? 'viewer.reviewedNext' : 'viewer.reviewedBack')}</BusyButton>
       </form>
     {:else if data.next}
       <a href={download}>{t('viewer.back')}</a>
       <ButtonLink href={work(data.next)}>{t('viewer.next', { code: data.next })}</ButtonLink>
     {:else}
-      <ButtonLink href={download}>{t('viewer.back')}</ButtonLink>
+      <ButtonLink href={download} icon="back">{t('viewer.back')}</ButtonLink>
     {/if}
   </div>
 </nav>

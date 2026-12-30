@@ -17,6 +17,7 @@ let { data, form }: PageProps = $props();
   <h2>{t('demo.consentTitle')}</h2>
   <p>{t('demo.consent', { email: data.consentEmail })}</p>
   {#if data.asksDrive}<p>{t('demo.consentDrive')}</p>{/if}
+  {#if data.asksCopy}<p>{t('demo.consentCopy')}</p>{/if}
   <form method="POST" class="consent-actions">
     <button type="submit" name="decision" value="permitir">{t('demo.allow')}</button>
     <button type="submit" name="decision" value="denegar" class="secondary">{t('demo.deny')}</button>

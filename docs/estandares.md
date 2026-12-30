@@ -11,7 +11,7 @@ Normas obligatorias para cualquier cambio, lo escriba una persona o una IA. La r
 - Nada de datos personales en URLs, nombres de fichero ni mensajes de error.
 - Los logs registran identificadores técnicos, nunca nombres, correos ni contenido de entregas o correcciones.
 - Secretos solo en `.env.local` (no versionado).
-- Las entregas descargadas, los códigos y las correcciones se guardan **fuera de la carpeta del proyecto** (ADR 0002).
+- Las entregas descargadas, los códigos y las correcciones se guardan **fuera de la carpeta del proyecto** (ADR 0002). La copia opcional va al Drive del propio docente (ADR 0015).
 
 ## 2. Forma de trabajar
 

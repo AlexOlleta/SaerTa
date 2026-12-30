@@ -1,6 +1,7 @@
 <script lang="ts">
 import type { Planned, SendingChoice } from '@saerta/domain';
 import { onMount } from 'svelte';
+import ActionIcon from '#lib/components/ActionIcon.svelte';
 import BusyButton from '#lib/components/BusyButton.svelte';
 import type { ExtensionChannel } from '#lib/extension-channel.svelte.ts';
 import { formatDateTime } from '#lib/format.ts';
@@ -65,12 +66,12 @@ const submit: SubmitFunction = ({ action, cancel }) => {
     </details>
     <form class="actions" method="POST" action="?/cancelar" use:enhance={submit}>
       {#if stage === 'inactive' && extension.plans}
-        <button formaction="?/activar">{t('schedule.activate')}</button>
+        <button formaction="?/activar"><ActionIcon name="schedule" />{t('schedule.activate')}</button>
       {/if}
       {#if stage === 'missed' && extension.sends}
-        <button type="button" onclick={onreview}>{t('schedule.review')}</button>
+        <button type="button" onclick={onreview}><ActionIcon name="send" />{t('schedule.review')}</button>
       {/if}
-      <BusyButton {busy} secondary>{t('schedule.cancel')}</BusyButton>
+      <BusyButton {busy} icon="cancel" secondary>{t('schedule.cancel')}</BusyButton>
     </form>
     {#if failed}<p class="notice" role="alert">{t('send.stale')}</p>{/if}
   </section>

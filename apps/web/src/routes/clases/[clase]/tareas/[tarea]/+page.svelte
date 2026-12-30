@@ -92,11 +92,11 @@ function choose(event: MouseEvent & { currentTarget: HTMLAnchorElement }, next: 
 {#if data.submissions.length > 0}
   <div class="actions">
     <form method="POST" action="?/corregir" use:enhance={correcting.submit}>
-      <BusyButton busy={correcting.busy}>{t(data.started ? 'correction.continue' : 'correction.start')}</BusyButton>
+      <BusyButton busy={correcting.busy} icon="edit">{t(data.started ? 'correction.continue' : 'correction.start')}</BusyButton>
     </form>
     {#if data.drafts > 0}
       <form method="POST" action="?/publicar" use:enhance={publishing.submit}>
-        <BusyButton busy={publishing.busy} secondary>{t('drafts.publish', { count: data.drafts })}</BusyButton>
+        <BusyButton busy={publishing.busy} icon="publish" secondary>{t('drafts.publish', { count: data.drafts })}</BusyButton>
       </form>
     {/if}
   </div>
