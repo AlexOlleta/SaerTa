@@ -20,11 +20,11 @@
     "secretos": "node scripts/escanear-secretos.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@stryker-mutator/core": "10.1.1",
-    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@biomejs/biome": "2.6.12",
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/vitest-runner": "10.2.0",
     "@vitest/coverage-v8": "5.1.2",
-    "lefthook": "2.3.1",
+    "lefthook": "2.3.3",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   }
